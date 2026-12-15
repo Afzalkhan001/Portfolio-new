@@ -1,13 +1,12 @@
 ﻿import "./globals.css";
-import { Inter_Tight, Instrument_Serif, Geist_Mono } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const interTight = Inter_Tight({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter-tight",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -16,13 +15,6 @@ const instrument = Instrument_Serif({
   weight: "400",
   style: ["italic", "normal"],
   variable: "--font-instrument",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -46,11 +38,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${interTight.variable} ${instrument.variable} ${geistMono.variable}`}
-    >
-      <body className="grain">
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
+      <body>
         <SmoothScroll>
           <Nav />
           {children}

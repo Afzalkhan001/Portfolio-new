@@ -1,76 +1,56 @@
-"use client";
-
-import Reveal, { OverflowReveal } from "./Reveal";
 import { profile, services } from "@/lib/data";
 
 export default function Connect() {
   const channels = [
     ...profile.socials,
-    { label: "Résumé", href: profile.resume, handle: "PDF — download" },
+    { label: "Résumé", href: profile.resume, handle: "PDF" },
   ];
 
   return (
-    <section className="px-[4vw] pb-16 pt-6">
-      <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-[6vw] py-20 text-paper sm:px-16">
-        <span className="inline-flex items-center gap-2 rounded-full bg-paper/10 px-3 py-1 text-[12px] font-medium text-blue-soft">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-soft" />
-          {profile.availability}
+    <section className="mx-auto max-w-3xl px-6 pb-28 pt-36 sm:pt-44">
+      <p className="flex items-center gap-2 text-[15px] text-dim">
+        <span className="h-2 w-2 rounded-full bg-emerald-500" />
+        {profile.availability}
+      </p>
+      <h1 className="t-display mt-6">
+        Let’s build something <span className="t-serif font-normal text-blue">useful.</span>
+      </h1>
+      <p className="prose-body mt-8">
+        <span className="block text-[18px] leading-relaxed text-ink-soft">
+          Startups shipping AI products, teams that need automation, founders who
+          need execution — I help take AI from idea to production. Email is the
+          fastest way to reach me.
         </span>
+      </p>
 
-        <a href={`mailto:${profile.email}`} className="group mt-8 block">
-          <h1 className="t-hero max-w-[12ch]">
-            <OverflowReveal>Let’s build</OverflowReveal>
-            <OverflowReveal delay={0.08}>
-              something <span className="t-serif text-blue-soft">useful.</span>
-            </OverflowReveal>
-          </h1>
-          <span className="mt-6 inline-block text-[17px] text-paper/70 transition-transform duration-500 group-hover:translate-x-2">
-            → {profile.email}
-          </span>
-        </a>
+      <a
+        href={`mailto:${profile.email}`}
+        className="mt-10 inline-block rounded-full bg-ink px-7 py-3.5 text-[16px] font-medium text-paper transition-colors hover:bg-blue"
+      >
+        {profile.email}
+      </a>
 
-        <Reveal delay={0.2}>
-          <p className="mt-10 max-w-md leading-relaxed text-paper/70">
-            Startups shipping AI products, teams that need automation, founders
-            who need execution — I help take AI from idea to production.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.3}>
-          <div className="mt-10 flex max-w-3xl flex-wrap gap-2.5">
-            {services.map((s) => (
-              <span
-                key={s}
-                className="rounded-full border border-paper/20 px-4 py-2 text-[13px] text-paper/80"
-              >
-                {s}
+      <ul className="mt-16 border-t border-line">
+        {channels.map((s) => (
+          <li key={s.label} className="border-b border-line">
+            <a
+              href={s.href}
+              target={s.href.startsWith("http") || s.href.endsWith(".pdf") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="row group -mx-4 flex items-center justify-between rounded-lg px-4 py-5 hover:bg-paper-2"
+            >
+              <span className="text-[18px] font-semibold">{s.label}</span>
+              <span className="flex items-center gap-3 text-[16px] text-dim">
+                {s.handle}
+                <span className="transition-transform group-hover:translate-x-1">↗</span>
               </span>
-            ))}
-          </div>
-        </Reveal>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-        {/* channels */}
-        <div className="mt-14 grid gap-3 sm:grid-cols-2">
-          {channels.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.05}>
-              <a
-                href={s.href}
-                target={s.href.startsWith("http") || s.href.endsWith(".pdf") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-paper/15 p-6 transition-colors duration-300 hover:bg-paper hover:text-ink"
-              >
-                <span>
-                  <span className="t-h3 block">{s.label}</span>
-                  <span className="mt-1 block truncate text-[14px] text-paper/50 group-hover:text-ink/60">
-                    {s.handle}
-                  </span>
-                </span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+      <h2 className="t-title mt-20">What I can build for you</h2>
+      <p className="mt-4 text-[17px] leading-relaxed text-dim">{services.join(" · ")}</p>
     </section>
   );
 }

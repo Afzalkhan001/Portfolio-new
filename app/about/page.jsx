@@ -1,4 +1,3 @@
-import Reveal, { OverflowReveal } from "@/components/Reveal";
 import { profile, experience, skills, achievements } from "@/lib/data";
 
 export const metadata = {
@@ -9,120 +8,63 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="relative pt-28">
-      {/* intro */}
-      <section className="hero-glow">
-        <div className="mx-auto max-w-6xl px-[5vw] pb-20 pt-10 xl:px-0">
-          <p className="t-mono mb-6 text-blue">About · First technical hire at Tamada Media</p>
-          <h1 className="t-hero max-w-[15ch]">
-            <OverflowReveal>An engineer who</OverflowReveal>
-            <OverflowReveal delay={0.08}>
-              treats AI as a <span className="t-serif text-blue">product,</span>
-            </OverflowReveal>
-            <OverflowReveal delay={0.16}>not a demo.</OverflowReveal>
-          </h1>
+    <main className="mx-auto max-w-3xl px-6 pb-28 pt-36 sm:pt-44">
+      <h1 className="t-display">
+        I treat AI as a <span className="t-serif font-normal text-blue">product,</span> not a demo.
+      </h1>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12 grid max-w-4xl gap-5 text-[17px] leading-relaxed text-ink-soft md:grid-cols-2">
-              {profile.about.map((para, i) => (
-                <p key={para.slice(0, 24)} className={i === 0 ? "md:col-span-2 text-[19px] text-ink" : ""}>
-                  {para}
-                </p>
-              ))}
+      <div className="prose-body mt-10">
+        {profile.about.map((para) => (
+          <p key={para.slice(0, 24)}>{para}</p>
+        ))}
+      </div>
+
+      {/* highlights */}
+      <h2 className="t-title mt-20">Highlights</h2>
+      <ul className="bullets mt-6 text-[17px] leading-relaxed">
+        {achievements.map((a) => (
+          <li key={a}>{a}</li>
+        ))}
+      </ul>
+
+      {/* experience */}
+      <h2 className="t-title mt-20">Experience</h2>
+      <div className="mt-6 border-t border-line">
+        {experience.map((e) => (
+          <article key={e.n} className="border-b border-line py-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-[19px] font-semibold tracking-tight">{e.role}</h3>
+              <p className="text-[15px] text-faint">{e.period}</p>
             </div>
-          </Reveal>
-        </div>
-      </section>
+            <p className="mt-1 text-[16px] text-dim">
+              {e.official ? `${e.official} · ` : ""}
+              {e.company}
+            </p>
+            <ul className="bullets mt-5 text-[16.5px] leading-relaxed">
+              {e.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
 
-      {/* experience timeline */}
-      <section className="border-t rule">
-        <div className="mx-auto max-w-6xl px-[5vw] py-24 xl:px-0">
-          <p className="t-mono mb-3 text-blue">Experience</p>
-          <h2 className="t-h2 mb-12">
-            <OverflowReveal>
-              The <span className="t-serif text-dim">record</span>
-            </OverflowReveal>
-          </h2>
-
-          <div className="space-y-5">
-            {experience.map((e) => (
-              <Reveal key={e.n}>
-                <article className="card grid gap-6 p-7 sm:p-9 lg:grid-cols-[220px_1fr] lg:gap-12">
-                  <div>
-                    <span className="chip !text-blue">{e.period}</span>
-                    <h3 className="t-h3 mt-5">{e.role}</h3>
-                    <p className="mt-1 text-[14px] text-dim">
-                      {e.official ? `${e.official} · ` : ""}
-                      {e.company}
-                    </p>
-                    <p className="mt-3 text-[13px] italic text-dim">{e.note}</p>
-                  </div>
-                  <ul className="grid content-start gap-3 sm:grid-cols-2">
-                    {e.points.map((pt) => (
-                      <li key={pt} className="flex gap-3 text-[15px] leading-snug text-ink-soft">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
+      {/* skills */}
+      <h2 className="t-title mt-20">Skills</h2>
+      <dl className="mt-6 border-t border-line">
+        {skills.map((g) => (
+          <div key={g.title} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[220px_1fr] sm:gap-8">
+            <dt className="text-[16px] font-semibold">{g.title}</dt>
+            <dd className="text-[16px] leading-relaxed text-dim">{g.items.join(" · ")}</dd>
           </div>
-          <p className="mt-6 text-[14px] text-dim">
-            Education: B.Tech, Computer Science Engineering (Cyber Security), GIET College of Engineering, Rajahmundry — 2021 to 2025.
-          </p>
-        </div>
-      </section>
+        ))}
+      </dl>
 
-      {/* skills grid */}
-      <section className="border-t rule">
-        <div className="mx-auto max-w-6xl px-[5vw] py-24 xl:px-0">
-          <p className="t-mono mb-3 text-blue">Toolkit</p>
-          <h2 className="t-h2 mb-12">
-            <OverflowReveal>Skills</OverflowReveal>
-          </h2>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((g, i) => (
-              <Reveal key={g.title} delay={(i % 3) * 0.06} className="h-full">
-                <div className="card card-hover h-full p-7">
-                  <span className="t-mono text-dim">{g.n}</span>
-                  <h3 className="t-h3 mt-3">{g.title}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {g.items.map((it) => (
-                      <span key={it} className="chip">
-                        {it}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* achievements */}
-      <section className="px-[4vw] pb-16">
-        <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-[6vw] py-20 text-paper sm:px-16">
-          <h2 className="t-h2 mb-10">
-            <OverflowReveal>
-              On the <span className="t-serif text-blue-soft">record</span>
-            </OverflowReveal>
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {achievements.map((a, i) => (
-              <Reveal key={a} delay={(i % 2) * 0.05}>
-                <div className="flex h-full gap-5 rounded-2xl border border-paper/15 p-6">
-                  <span className="t-mono text-blue-soft">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="text-[17px] font-medium leading-snug">{a}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <h2 className="t-title mt-20">Education</h2>
+      <p className="mt-4 text-[17px] text-ink-soft">
+        B.Tech, Computer Science Engineering (Cyber Security)
+        <span className="text-dim"> · GIET College of Engineering, Rajahmundry · 2021–2025</span>
+      </p>
     </main>
   );
 }

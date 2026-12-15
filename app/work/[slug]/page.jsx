@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Reveal, { OverflowReveal } from "@/components/Reveal";
-import CaseSchematic from "@/components/CaseSchematic";
+import { ProjectScene } from "@/components/three/Scene3D";
 import { featuredProjects, getProject } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -18,24 +17,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function Ledger({ title, items, accent }) {
-  return (
-    <div className="card h-full p-7">
-      <h2 className="t-h3">{title}</h2>
-      <ul className="mt-5 space-y-3">
-        {items.map((d, i) => (
-          <li key={d} className="grid grid-cols-[32px_1fr] items-baseline gap-3">
-            <span className={`t-mono ${accent ? "text-blue" : "text-dim"}`}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <p className="text-[15px] leading-relaxed text-ink-soft">{d}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
   const p = getProject(slug);
@@ -43,125 +24,123 @@ export default async function ProjectPage({ params }) {
 
   const idx = featuredProjects.findIndex((x) => x.slug === slug);
   const next = featuredProjects[(idx + 1) % featuredProjects.length];
+  const second = p.impact ? { title: "Impact", items: p.impact } : { title: "Under the hood", items: p.depth };
 
   return (
-    <main className="relative pt-28">
-      <article className="mx-auto max-w-6xl px-[5vw] pb-24 pt-10 xl:px-0">
-        <Link href="/work" className="u-sweep t-mono-lg text-dim hover:text-ink">
+    <main>
+      <article className="mx-auto max-w-3xl px-6 pb-24 pt-32 sm:pt-40">
+        <Link href="/work" className="text-[15px] text-dim hover:text-ink">
           ← All work
         </Link>
 
-        {/* title */}
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="chip">{p.context}</span>
-          <span className="chip">{p.year}</span>
-        </div>
-        <h1 className="t-hero mt-6 max-w-[16ch]">
-          <OverflowReveal>{p.name}</OverflowReveal>
-        </h1>
-        <OverflowReveal delay={0.1}>
-          <p className="t-serif mt-4 max-w-3xl text-2xl text-dim sm:text-3xl">{p.tagline}</p>
-        </OverflowReveal>
+        <h1 className="t-display mt-8">{p.name}</h1>
+        <p className="mt-4 text-[21px] leading-snug text-dim">{p.tagline}</p>
 
-        {/* system flow schematic */}
-        <Reveal delay={0.12}>
-          <div className="card blueprint mt-12 overflow-hidden px-4 py-10 sm:px-10">
-            <div className="overflow-x-auto">
-              <CaseSchematic slug={p.slug} className="mx-auto w-full min-w-[480px] max-w-3xl" />
-            </div>
-            <p className="t-mono mt-4 text-center text-dim">How it works</p>
-          </div>
-        </Reveal>
-
-        {/* lede + side rail */}
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        {/* facts */}
+        <dl className="mt-10 grid gap-6 border-y border-line py-6 text-[15px] sm:grid-cols-[1fr_1fr_1.4fr]">
           <div>
-            <Reveal delay={0.15}>
-              <p className="max-w-2xl text-[20px] font-medium leading-relaxed text-ink">{p.summary}</p>
-            </Reveal>
-
-            <Reveal delay={0.22}>
-              <div className="mt-10 max-w-2xl space-y-6">
-                {p.overview.map((para) => (
-                  <p key={para.slice(0, 32)} className="text-[16.5px] leading-[1.75] text-ink-soft">
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </Reveal>
-
-            {p.links.length > 0 && (
-              <Reveal delay={0.3}>
-                <div className="mt-10 flex flex-wrap gap-3">
-                  {p.links.map((l, i) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`btn group ${i === 0 ? "btn-primary" : "btn-ghost"}`}
-                    >
-                      {l.label}
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
-                    </a>
-                  ))}
-                </div>
-              </Reveal>
-            )}
+            <dt className="t-label">Where</dt>
+            <dd className="mt-1 text-ink-soft">{p.context}</dd>
           </div>
+          <div>
+            <dt className="t-label">When</dt>
+            <dd className="mt-1 text-ink-soft">{p.year}</dd>
+          </div>
+          <div>
+            <dt className="t-label">My role</dt>
+            <dd className="mt-1 text-ink-soft">{p.role}</dd>
+          </div>
+        </dl>
 
-          <Reveal delay={0.25}>
-            <div className="space-y-4 lg:sticky lg:top-28">
-              {p.metric && (
-                <div className="card bg-blue-tint !border-blue/15 p-7">
-                  <p className="text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none tracking-tight text-blue">
-                    {p.metric.value}
-                  </p>
-                  <p className="mt-3 text-[14px] text-ink-soft">{p.metric.label}</p>
-                </div>
-              )}
-              <div className="card p-7">
-                <p className="t-mono mb-3 text-dim">My role</p>
-                <p className="t-serif text-xl leading-relaxed text-ink">{p.role}</p>
-                <p className="t-mono mb-3 mt-8 text-dim">Stack</p>
-                <div className="flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <span key={s} className="chip">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* capabilities + impact */}
-        <div className="mt-16 grid gap-5 lg:grid-cols-2">
-          <Reveal className="h-full">
-            <Ledger title="What it does" items={p.features} />
-          </Reveal>
-          <Reveal delay={0.1} className="h-full">
-            <Ledger title={p.impact ? "Impact" : "Under the hood"} items={p.impact || p.depth} accent />
-          </Reveal>
-        </div>
-
-        {p.confidential && (
-          <p className="mt-8 text-[13px] text-dim">
-            Shared at a public case-study level — proprietary implementation details are left out.
+        {p.metric && (
+          <p className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="text-[48px] font-semibold leading-none tracking-tight text-blue">
+              {p.metric.value}
+            </span>
+            <span className="text-[18px] text-dim">{p.metric.label}</span>
           </p>
         )}
 
-        {/* next case */}
-        <Link href={`/work/${next.slug}`} className="card card-hover group mt-20 block p-8 sm:p-10">
-          <span className="t-mono text-dim">Next project</span>
-          <span className="t-h2 mt-3 flex items-baseline gap-4">
-            {next.name}
-            <span className="text-blue transition-transform duration-300 group-hover:translate-x-2">→</span>
-          </span>
-          <span className="mt-2 block text-[15px] text-dim">{next.tagline}</span>
-        </Link>
+        <p className="mt-10 text-[21px] font-medium leading-relaxed text-ink">{p.summary}</p>
+
+        <div className="prose-body mt-8">
+          {p.overview.map((para) => (
+            <p key={para.slice(0, 32)}>{para}</p>
+          ))}
+        </div>
+
+        {p.links.length > 0 && (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {p.links.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors ${
+                  i === 0
+                    ? "bg-ink text-paper hover:bg-blue"
+                    : "border border-line text-ink hover:border-ink"
+                }`}
+              >
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
       </article>
+
+      {/* how it works — interactive 3D model of the system */}
+      <figure className="mx-auto max-w-6xl border-y border-line px-4 py-6 sm:px-6">
+        <ProjectScene slug={p.slug} className="h-[560px] w-full sm:h-[400px]" />
+        <figcaption className="mt-2 text-center text-[14px] text-faint">
+          How {p.name} works — each chip is a stage; the blue dot is data moving through it.
+        </figcaption>
+      </figure>
+
+      <div className="mx-auto max-w-3xl px-6 py-20">
+        <div className="grid gap-12 sm:grid-cols-2">
+          <section>
+            <h2 className="text-[20px] font-semibold tracking-tight">What it does</h2>
+            <ul className="bullets mt-5 text-[16.5px] leading-relaxed">
+              {p.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h2 className="text-[20px] font-semibold tracking-tight">{second.title}</h2>
+            <ul className="bullets mt-5 text-[16.5px] leading-relaxed">
+              {second.items.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="t-label">Built with</h2>
+          <p className="mt-2 text-[16px] text-ink-soft">{p.stack.join(" · ")}</p>
+        </div>
+
+        {p.confidential && (
+          <p className="mt-10 text-[14px] text-faint">
+            Shared at a public case-study level; proprietary implementation details are left out.
+          </p>
+        )}
+
+        <Link
+          href={`/work/${next.slug}`}
+          className="group mt-16 block border-t border-line pt-10"
+        >
+          <span className="t-label">Next project</span>
+          <span className="mt-2 flex items-baseline gap-3 text-[28px] font-semibold tracking-tight">
+            {next.name}
+            <span className="text-blue transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </span>
+          <span className="mt-1 block text-[16px] text-dim">{next.tagline}</span>
+        </Link>
+      </div>
     </main>
   );
 }

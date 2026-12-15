@@ -1,167 +1,122 @@
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import Reveal, { OverflowReveal } from "@/components/Reveal";
-import ProjectCard from "@/components/ProjectCard";
-import { featuredProjects, experience, services } from "@/lib/data";
+import WorkList from "@/components/WorkList";
+import { HomeScene } from "@/components/three/Scene3D";
+import { profile, stats, featuredProjects, experience } from "@/lib/data";
 
-function SectionHead({ eyebrow, title, accent, right }) {
+function Section({ title, aside, children }) {
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p className="t-mono mb-3 text-blue">{eyebrow}</p>
-        <h2 className="t-h2">
-          <OverflowReveal>
-            {title} {accent && <span className="t-serif text-dim">{accent}</span>}
-          </OverflowReveal>
-        </h2>
+    <section className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+      <div className="mb-8 flex items-baseline justify-between gap-6">
+        <h2 className="t-title">{title}</h2>
+        {aside}
       </div>
-      {right}
-    </div>
+      {children}
+    </section>
   );
 }
 
 export default function Home() {
-  const top = featuredProjects.slice(0, 6);
-
   return (
-    <main className="relative">
-      <Hero />
+    <main>
+      {/* intro */}
+      <section className="mx-auto max-w-6xl px-6 pb-16 pt-32 sm:pt-40">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+        <p className="flex items-center gap-2 text-[15px] text-dim">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          {profile.availability}
+        </p>
 
-      {/* featured work */}
-      <section className="mx-auto max-w-6xl px-[5vw] py-24 xl:px-0">
-        <SectionHead
-          eyebrow="Selected work"
-          title="Shipped,"
-          accent="in production"
-          right={
-            <Link href="/work" className="u-sweep t-mono-lg text-blue">
-              All {featuredProjects.length} projects →
-            </Link>
-          }
-        />
-        <div className="grid gap-5 md:grid-cols-2">
-          {top.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.06} y={20} className="h-full">
-              <ProjectCard p={p} />
-            </Reveal>
-          ))}
+        <h1 className="t-display mt-6 max-w-[17ch]">
+          I build AI products people use{" "}
+          <span className="t-serif font-normal text-blue">every day.</span>
+        </h1>
+
+        <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-ink-soft">
+          I’m Afzal Khan, Founding AI Engineer at Dridha Technologies in
+          Hyderabad. I take AI products from idea to production — agents, RAG,
+          generative image and video pipelines, and the full-stack apps around
+          them.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[16px]">
+          <Link href="/work" className="link">See my work</Link>
+          <a href="/Afzal_Khan_Resume.pdf" target="_blank" rel="noopener noreferrer" className="link">Résumé</a>
+          <a href={`mailto:${profile.email}`} className="link">Email</a>
+          <a href="https://github.com/Afzalkhan001" target="_blank" rel="noopener noreferrer" className="link">GitHub</a>
+          <a href="https://www.linkedin.com/in/afzal-khan-ab727022a/" target="_blank" rel="noopener noreferrer" className="link">LinkedIn</a>
         </div>
-      </section>
-
-      {/* experience */}
-      <section className="border-t rule">
-        <div className="mx-auto max-w-6xl px-[5vw] py-24 xl:px-0">
-          <SectionHead
-            eyebrow="Experience"
-            title="Where I"
-            accent="work"
-            right={
-              <Link href="/about" className="u-sweep t-mono-lg text-blue">
-                Full story &amp; skills →
-              </Link>
-            }
-          />
-          <div className="grid gap-5 lg:grid-cols-3">
-            {experience.map((e, i) => (
-              <Reveal key={e.n} delay={i * 0.06} className="h-full">
-                <div className="card h-full p-7">
-                  <span className="chip !text-blue">{e.period}</span>
-                  <h3 className="t-h3 mt-5">{e.role}</h3>
-                  <p className="mt-1 text-[14px] text-dim">
-                    {e.official ? `${e.official} · ` : ""}
-                    {e.company}
-                  </p>
-                  <ul className="mt-5 space-y-2.5">
-                    {e.points.slice(0, 3).map((pt) => (
-                      <li key={pt} className="flex gap-3 text-[14.5px] leading-snug text-ink-soft">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
-      </section>
 
-      {/* services */}
-      <section className="border-t rule">
-        <div className="mx-auto grid max-w-6xl gap-10 px-[5vw] py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20 xl:px-0">
-          <div>
-            <p className="t-mono mb-3 text-blue">What I can build for you</p>
-            <h2 className="t-h2">
-              <OverflowReveal>
-                Freelance &amp; <span className="t-serif text-dim">contract</span>
-              </OverflowReveal>
-            </h2>
-            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-ink-soft">
-              Startups shipping AI products and teams that need automation — I
-              help take AI from idea to production, fast.
-            </p>
-          </div>
-          <Reveal>
-            <div className="flex flex-wrap gap-3">
-              {services.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-line bg-card px-5 py-3 text-[15px] text-ink-soft transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
-                >
-                  {s}
-                </span>
-              ))}
+        <HomeScene className="hidden h-[460px] lg:block" />
+        </div>
+
+        {/* the numbers */}
+        <dl className="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line pt-10 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="text-[34px] font-semibold leading-none tracking-tight">{s.value}</dt>
+              <dd className="mt-3 text-[15px] leading-snug text-dim">{s.label}</dd>
             </div>
-          </Reveal>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      {/* github activity */}
-      <section className="border-t rule">
-        <div className="mx-auto max-w-6xl px-[5vw] py-24 xl:px-0">
-          <SectionHead eyebrow="Open source" title="Always" accent="shipping" />
-          <Reveal>
+      <Section
+        title="Selected work"
+        aside={
+          <Link href="/work" className="link text-[15px]">
+            All {featuredProjects.length} projects
+          </Link>
+        }
+      >
+        <WorkList items={featuredProjects.slice(0, 6)} />
+      </Section>
+
+      <Section
+        title="Experience"
+        aside={
+          <Link href="/about" className="link text-[15px]">
+            More about me
+          </Link>
+        }
+      >
+        <ul className="border-t border-line">
+          {experience.map((e) => (
+            <li key={e.n} className="grid gap-1 border-b border-line py-6 sm:grid-cols-[200px_1fr] sm:gap-10">
+              <p className="text-[15px] text-faint">{e.period}</p>
+              <div>
+                <h3 className="text-[18px] font-semibold tracking-tight">
+                  {e.role}
+                  <span className="font-normal text-dim"> · {e.company}</span>
+                </h3>
+                <p className="mt-1 text-[16px] leading-relaxed text-dim">{e.points[0]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* contact */}
+      <section className="mx-auto max-w-6xl px-6 pb-28 pt-8">
+        <div className="rounded-2xl bg-ink px-8 py-14 text-paper sm:px-14">
+          <h2 className="t-title max-w-[22ch] text-paper">
+            Have a problem AI should be solving? Let’s talk.
+          </h2>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/70">
+            I’m open to remote AI engineering roles and freelance projects —
+            agents, RAG chatbots, automation and generative media.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
-              href="https://github.com/Afzalkhan001"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card card-hover block p-6 sm:p-8"
+              href={`mailto:${profile.email}`}
+              className="rounded-full bg-paper px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-blue-soft"
             >
-              {/* contribution graph rendered by ghchart from the live profile */}
-              <img
-                src="https://ghchart.rshah.org/002fa7/Afzalkhan001"
-                alt="Afzal Khan's GitHub contribution graph"
-                className="w-full"
-                loading="lazy"
-              />
-              <span className="t-mono mt-5 flex items-center justify-between text-dim">
-                github.com/Afzalkhan001
-                <span className="text-blue">open profile ↗</span>
-              </span>
+              {profile.email}
             </a>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* contact strip */}
-      <section className="px-[4vw] pb-16">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink px-[6vw] py-20 text-paper sm:px-16">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <h2 className="t-h2 max-w-[16ch]">
-              <OverflowReveal>Have a problem AI</OverflowReveal>
-              <OverflowReveal delay={0.07}>
-                should be <span className="t-serif text-blue-soft">solving?</span>
-              </OverflowReveal>
-            </h2>
-            <Reveal delay={0.2}>
-              <Link
-                href="/contact"
-                className="btn group bg-paper text-ink hover:bg-blue-soft"
-              >
-                Start the conversation
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </Link>
-            </Reveal>
+            <Link href="/contact" className="text-[15px] text-white/70 underline underline-offset-4 hover:text-white">
+              Other ways to reach me
+            </Link>
           </div>
         </div>
       </section>

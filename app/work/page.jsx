@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="relative pt-28">
+    <main>
       <Work />
     </main>
   );

@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
+/* Gentle, natural smooth scrolling. Resets to the top on page change. */
 export default function SmoothScroll({ children }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.6,
-    });
+    const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true });
+    window.__lenis = lenis;
 
     let raf;
     const loop = (time) => {
@@ -22,27 +22,17 @@ export default function SmoothScroll({ children }) {
     };
     raf = requestAnimationFrame(loop);
 
-    // let in-page anchors use Lenis
-    const onClick = (e) => {
-      const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const id = a.getAttribute("href");
-      if (id && id.length > 1) {
-        const el = document.querySelector(id);
-        if (el) {
-          e.preventDefault();
-          lenis.scrollTo(el, { offset: -80 });
-        }
-      }
-    };
-    document.addEventListener("click", onClick);
-
     return () => {
       cancelAnimationFrame(raf);
-      document.removeEventListener("click", onClick);
       lenis.destroy();
+      window.__lenis = undefined;
     };
   }, []);
+
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
 
   return children;
 }
