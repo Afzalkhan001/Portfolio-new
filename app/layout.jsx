@@ -1,10 +1,8 @@
-import "./globals.css";
+﻿import "./globals.css";
 import { Inter_Tight, Instrument_Serif, Geist_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
-import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import Cursor from "@/components/Cursor";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -32,14 +30,14 @@ export const metadata = {
   metadataBase: new URL("https://afzalai.netlify.app"),
   title: "Afzal Khan — AI Engineer",
   description:
-    "AI Engineer, AI Automation Engineer, and Full Stack AI Developer. I build AI-powered products that solve real-world business problems — LLM applications, agents, automation systems, and modern full-stack development.",
+    "Afzal Khan, AI Engineer. I build AI products people use every day: a newsletter agent reaching ~5,000 subscribers, a WhatsApp fact-checker used by ~1,000 people, and an AI newsroom publishing 200+ stories a day.",
   alternates: {
     canonical: "https://afzalai.netlify.app",
   },
   openGraph: {
     title: "Afzal Khan — AI Engineer",
     description:
-      "AI-powered products that solve real business problems: LLM apps, agents, automation, full-stack AI development.",
+      "AI agents, RAG and generative AI products in production: a ~5,000-subscriber newsletter agent, a WhatsApp fact-checker, an AI newsroom and an open-source LLM security platform.",
     url: "https://afzalai.netlify.app",
     siteName: "Afzal Khan — AI Engineer",
     type: "website",
@@ -53,8 +51,6 @@ export default function RootLayout({ children }) {
       className={`${interTight.variable} ${instrument.variable} ${geistMono.variable}`}
     >
       <body className="grain">
-        <Cursor />
-        <Loader />
         <SmoothScroll>
           <Nav />
           {children}

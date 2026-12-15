@@ -1,88 +1,91 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { OverflowReveal } from "./Reveal";
-import { PipelineSchematic } from "./Schematic";
 import Marquee from "./Marquee";
+import { profile, stats } from "@/lib/data";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  const drift = useTransform(scrollY, [0, 800], [0, 90]);
-  const fade = useTransform(scrollY, [200, 700], [1, 0.15]);
-
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-between pt-28">
-      <motion.div style={{ y: drift, opacity: fade }} className="px-[5vw]">
-        {/* meta line */}
-        <div className="mb-10 flex flex-wrap items-baseline justify-between gap-3 border-b rule pb-4">
-          <span className="t-mono text-dim">fig. 00 — introduction</span>
-          <span className="t-mono text-dim">
-            AI Engineer · Automation · Full Stack
+    <section className="hero-glow relative pt-36 sm:pt-40">
+      <div className="mx-auto max-w-6xl px-[5vw] xl:px-0">
+        {/* availability */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="mb-8 flex flex-wrap items-center gap-3"
+        >
+          <span className="chip !border-blue/20 !bg-blue-tint !text-blue">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue" />
+            {profile.availability}
           </span>
-        </div>
+          <span className="chip">Hyderabad, India · Remote-friendly</span>
+        </motion.div>
 
         {/* the statement */}
-        <h1 className="t-hero max-w-[16ch]">
+        <h1 className="t-hero max-w-[15ch]">
           <OverflowReveal>I build AI products</OverflowReveal>
           <OverflowReveal delay={0.08}>
-            that solve <span className="t-serif text-blue">real</span>
+            people use <span className="t-serif text-blue">every day.</span>
           </OverflowReveal>
-          <OverflowReveal delay={0.16}>business problems.</OverflowReveal>
         </h1>
 
-        {/* intro row: copy left, schematic right */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.7, ease: EASE }}
-            className="max-w-md"
-          >
-            <p className="text-[17px] font-normal leading-relaxed text-ink-soft">
-              I’m Afzal Khan — an AI Engineer. I build LLM applications,
-              intelligent agents, automation systems, and full-stack AI
-              products — transforming complex ideas into things people actually
-              use.
-            </p>
-            <div className="mt-8 flex items-center gap-6">
-              <Link
-                href="/work"
-                className="group flex items-center gap-3 border border-ink px-6 py-3 text-[13px] font-medium transition-colors duration-300 hover:bg-ink hover:text-paper"
-              >
-                View selected work
-                <span className="transition-transform duration-300 group-hover:translate-x-1.5">
-                  →
-                </span>
-              </Link>
-              <Link href="/contact" className="u-sweep t-mono-lg text-blue">
-                or say hello
-              </Link>
-            </div>
-          </motion.div>
-
-          <div className="hidden lg:block">
-            <PipelineSchematic className="ml-auto w-full max-w-[520px]" />
-            <p className="t-mono mt-2 text-right text-dim">
-              fig. 01 — what I do, schematically
-            </p>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, duration: 0.6, ease: EASE }}
+          className="mt-8 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-end"
+        >
+          <p className="max-w-xl text-[18px] leading-relaxed text-ink-soft">
+            I’m Afzal Khan, Founding AI Engineer at Dridha Technologies. I take
+            AI products from idea to production — agents, RAG, generative image
+            and video pipelines, and the full-stack apps around them.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <Link href="/work" className="btn btn-primary group">
+              See the work
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+            <Link href="/contact" className="btn btn-ghost">
+              Get in touch
+            </Link>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* thin capability ticker along the hero's base */}
+        {/* proof: the numbers */}
+        <div className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45 + i * 0.07, duration: 0.6, ease: EASE }}
+              className="card p-5 sm:p-6"
+            >
+              <p className="text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-none tracking-tight text-ink">
+                {s.value}
+              </p>
+              <p className="mt-3 text-[13px] leading-snug text-dim">{s.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* capability ticker */}
       <div className="mt-16 border-y rule py-3">
         <Marquee baseVelocity={1.2} className="text-dim">
           {[
-            "LLM Applications",
-            "AI Agents",
-            "Workflow Automation",
+            "LLM Agents",
             "RAG",
-            "Prompt Engineering",
-            "Data Pipelines",
+            "Generative Image & Video",
+            "AI Security",
+            "Workflow Automation",
             "Full-Stack AI",
+            "Claude Code",
           ].map((t) => (
             <span key={t} className="t-mono mx-6 flex items-center gap-6">
               {t}
