@@ -49,13 +49,13 @@ const OPENING = `if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motio
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={fonts} suppressHydrationWarning>
-      <head>
+      {/* Nothing of ours goes in <head>: Netlify adds a comment there, and React
+          would then rebuild the whole page and lose the opening. */}
+      <body>
         <script dangerouslySetInnerHTML={{ __html: OPENING }} />
         <noscript>
           <style>{`.rise > span > span, .fade { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
-      </head>
-      <body>
         <a href="#content" className="skip">Skip to content</a>
         <World />
         <SmoothScroll>
