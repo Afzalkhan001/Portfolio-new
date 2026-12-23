@@ -9,9 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "framer-motion": "^11.15.0",
     "lenis": "^1.1.18",
     "next": "^15.5.21",
     "react": "^19.0.0",

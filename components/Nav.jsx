@@ -11,34 +11,25 @@ const links = [
 
 export default function Nav() {
   const pathname = usePathname();
+  const item = "px-[9px] py-3 underline-offset-[6px] decoration-[1.5px] hover:underline sm:px-4";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
-        <Link href="/" className="whitespace-nowrap text-[16px] font-semibold tracking-tight">
+    <header className="fixed inset-x-0 top-0 z-30 text-[var(--ink)]">
+      <div className="relative flex h-[68px] items-center justify-between gap-4 px-[var(--gutter)]">
+        <Link href="/" className="whitespace-nowrap py-2 text-[1.12rem] font-[640] tracking-[-0.01em]">
           Afzal Khan
         </Link>
-
-        <nav className="flex items-center gap-4 whitespace-nowrap text-[14px] sm:gap-7 sm:text-[15px]">
+        <nav aria-label="Main" className="-mr-[9px] flex items-center whitespace-nowrap text-[1rem] font-[540] sm:-mr-4">
           {links.map((l) => {
             const active = pathname === l.href || pathname.startsWith(l.href + "/");
             return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`transition-colors ${active ? "text-ink" : "text-dim hover:text-ink"}`}
-              >
+              <Link key={l.href} href={l.href} aria-current={active ? "page" : undefined} className={`${item} ${active ? "underline" : ""}`}>
                 {l.label}
               </Link>
             );
           })}
-          <a
-            href="/Afzal_Khan_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-dim transition-colors hover:text-ink"
-          >
-            Résumé<span className="hidden sm:inline"> ↗</span>
+          <a href="/Afzal_Khan_Resume.pdf" target="_blank" rel="noopener noreferrer" className={item}>
+            Résumé
           </a>
         </nav>
       </div>

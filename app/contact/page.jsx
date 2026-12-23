@@ -1,14 +1,10 @@
-import Connect from "@/components/Connect";
+import Contact from "@/components/Contact";
 
 export const metadata = {
-  title: "Contact — Afzal Khan",
-  description: "Work with me — email, LinkedIn, GitHub.",
+  title: "Contact | Afzal Khan",
+  description: "Email Afzal Khan about remote roles and freelance AI projects.",
 };
 
 export default function ContactPage() {
-  return (
-    <main>
-      <Connect />
-    </main>
-  );
+  return <Contact />;
 }
